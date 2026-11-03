@@ -201,15 +201,6 @@ export const minorProjects = [
     codeUrl: 'https://github.com/Amangoel22/Live-Crypto-Price-Tracker',
     liveUrl: 'https://crypto-price-tracker-live.vercel.app/',
   },
-    {
-    id: 'mp-6',
-    title: 'shop.com',
-    description:
-      'An e-commerce website built with the PERN stack, featuring user authentication, product browsing, shopping cart functionality, and a secure checkout process with Razorpay integration.',
-    icon: 'fa-solid fa-cart-shopping',
-    image: '/projects/shop.png',
-    liveUrl: 'https://shop-com-frontend.onrender.com/',
-  },
 ]
 
 import {
