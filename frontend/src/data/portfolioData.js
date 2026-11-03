@@ -150,7 +150,7 @@ export const projects = [
     title: 'Convene',
     description:
       'An all-in-one event operations platform that brings participants, team responsibilities, resources, and issue management under one roof, making event execution seamless and organized.',
-    icon: 'fa-solid fa-list-check',
+    icon: 'fa-solid fa-calendar-check',
     image: '/projects/convene.png',
     liveUrl: 'https://convene-oxmg.onrender.com/'
   },
