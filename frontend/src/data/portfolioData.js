@@ -132,7 +132,7 @@ export const projects = [
     title: 'AeroSafe AI',
     description:
       'An AI-powered solution for enhancing runway safety by detecting foreign objects and potential hazards on the runway, providing real-time alerts to air traffic controllers.',
-    icon: 'fa-solid fa-screwdriver-wrench',
+    icon: 'fa-solid fa-plane-circle-check',
     image: '/projects/aerosafe.png',
     // liveUrl: '',
   },
@@ -145,6 +145,16 @@ export const projects = [
     image: '/projects/deadlinezero.png',
     liveUrl: 'https://frontend-6p1e.onrender.com'
   },
+  {
+    id: 'p-5',
+    title: 'Convene',
+    description:
+      'An all-in-one event operations platform that brings participants, team responsibilities, resources, and issue management under one roof, making event execution seamless and organized.',
+    icon: 'fa-solid fa-list-check',
+    image: '/projects/convene.png',
+    liveUrl: 'https://convene-oxmg.onrender.com/'
+  },
+
 ]
 
 export const minorProjects = [
@@ -190,6 +200,15 @@ export const minorProjects = [
     image: '/projects/crypto.png',
     codeUrl: 'https://github.com/Amangoel22/Live-Crypto-Price-Tracker',
     liveUrl: 'https://crypto-price-tracker-live.vercel.app/',
+  },
+    {
+    id: 'mp-6',
+    title: 'shop.com',
+    description:
+      'An e-commerce website built with the PERN stack, featuring user authentication, product browsing, shopping cart functionality, and a secure checkout process with Razorpay integration.',
+    icon: 'fa-solid fa-cart-shopping',
+    image: '/projects/shop.png',
+    liveUrl: 'https://shop-com-frontend.onrender.com/',
   },
 ]
 
