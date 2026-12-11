@@ -312,7 +312,9 @@ const stops = [
   },
 ];
 export function Journey() {
-  const [selected, select] = useState(0);
+  const [selected, select] = useState(() =>
+    window.innerWidth <= 760 ? stops.length - 2 : 0,
+  );
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     function arrive() {
