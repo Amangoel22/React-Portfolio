@@ -134,12 +134,19 @@
   padding: 55px 0 15px;
 }
 .shelf button {
+  --trophy-color: var(--yellow);
   display: grid;
   justify-items: center;
   align-content: end;
   position: relative;
   height: 160px;
   perspective: 900px;
+}
+.shelf button:nth-child(even) {
+  --trophy-color: var(--blue);
+}
+.shelf button:nth-child(3n) {
+  --trophy-color: var(--fire);
 }
 .shelf button[aria-pressed="true"] {
   z-index: 5;
@@ -179,7 +186,7 @@
   overflow: auto;
   border: 2px solid var(--ink);
   border-radius: 12px;
-  background: var(--yellow);
+  background: var(--trophy-color);
   box-shadow: 5px 6px var(--fire);
   color: var(--black);
   font-size: clamp(20px, 2vw, 27px);
@@ -191,17 +198,15 @@
   width: 80%;
   max-width: 114px;
   height: auto;
-  fill: var(--yellow);
+  fill: var(--trophy-color);
   stroke: #181715;
   filter: drop-shadow(0 4px #ce7917);
   transition: 0.4s;
 }
 .shelf button:nth-child(even) svg {
-  fill: var(--blue);
   filter: drop-shadow(0 4px #598bbb);
 }
 .shelf button:nth-child(3n) svg {
-  fill: var(--fire);
   filter: drop-shadow(0 4px #953911);
 }
 .shelf b {
