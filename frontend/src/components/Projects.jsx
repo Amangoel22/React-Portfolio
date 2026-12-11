@@ -1,14 +1,14 @@
-import ProjectCard from './ProjectCard'
-import { projects } from '../data/portfolioData'
+import ProjectCard from "./ProjectCard";
+import { projects } from "../data/portfolioData";
 
 const DELAYS = [
-  'delay-100',
-  'delay-200',
-  'delay-300',
-  'delay-100',
-  'delay-200',
-  'delay-300',
-]
+  "delay-100",
+  "delay-200",
+  "delay-300",
+  "delay-100",
+  "delay-200",
+  "delay-300",
+];
 
 export default function Projects() {
   return (
@@ -38,5 +38,5 @@ export default function Projects() {
         </div>
       </div>
     </section>
-  )
+  );
 }

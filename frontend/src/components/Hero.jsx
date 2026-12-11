@@ -1,7 +1,7 @@
-'use client'
+"use client";
 
-import { ArrowRight, Mouse } from 'lucide-react'
-import { personalInfo } from '../data/portfolioData'
+import { ArrowRight, Mouse } from "lucide-react";
+import { personalInfo } from "../data/portfolioData";
 
 export default function Hero() {
   return (
@@ -50,7 +50,9 @@ export default function Hero() {
             className="group inline-flex items-center justify-center px-8 py-3.5 text-base font-medium text-gray-900 dark:text-white bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-full transition-all shadow-sm hover:-translate-y-0.5 hover:shadow-md w-full sm:w-auto"
           >
             <span>Contact Me</span>
-            <span className="ml-2 inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
+            <span className="ml-2 inline-block transition-transform duration-300 group-hover:translate-x-1">
+              →
+            </span>
           </a>
         </div>
 
@@ -61,10 +63,12 @@ export default function Hero() {
         >
           <div className="flex flex-col items-center gap-2 animate-bounce-soft">
             <Mouse className="w-5 h-5" />
-            <span className="text-[10px] uppercase tracking-widest font-semibold">Scroll</span>
+            <span className="text-[10px] uppercase tracking-widest font-semibold">
+              Scroll
+            </span>
           </div>
         </a>
       </div>
     </section>
-  )
+  );
 }

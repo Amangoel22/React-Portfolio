@@ -301,14 +301,7 @@ const stops = [
     name: "Leadership",
     title: "Beyond the classroom",
     period: "Campus roles",
-    body: positionsOfResponsibility.map((p) =>
-      [
-        p.title,
-        p.organisation,
-        p.period,
-        ...(p.bullets || p.description || []),
-      ].join(" · "),
-    ),
+    body: [],
   },
 ];
 export function Journey() {
@@ -343,7 +336,7 @@ export function Journey() {
     const distance = section.offsetHeight - innerHeight;
     window.scrollTo({
       top: top + (distance * index) / (stops.length - 1),
-      behavior: "smooth",
+      behavior: "instant",
     });
   }
   const stop = stops[selected];
@@ -386,9 +379,22 @@ export function Journey() {
             <h3>{stop.title}</h3>
             <b>{stop.period}</b>
             <div className="ticketBody" data-lenis-prevent>
-              {stop.body.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
+              {stop.name === "Leadership"
+                ? positionsOfResponsibility.map((role) => (
+                    <div className="leadershipRole" key={role.id}>
+                      <h4>{role.title}</h4>
+                      <p>{role.organisation}</p>
+                      <small>{role.period}</small>
+                      <ul>
+                        {(role.bullets || role.description || []).map(
+                          (item) => (
+                            <li key={item}>{item}</li>
+                          ),
+                        )}
+                      </ul>
+                    </div>
+                  ))
+                : stop.body.map((p) => <p key={p}>{p}</p>)}
             </div>
             <div className="stub">
               <i />

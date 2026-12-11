@@ -23,6 +23,7 @@ npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
 Open [the local site](http://127.0.0.1:5173/). Run `npm run typecheck` for TypeScript and `npm run build` for the production output in `frontend/dist`.
+Run `npm run format` to format frontend source and configuration with Prettier, or `npm run format:check` to verify formatting without changing files.
 
 ### Frontend maintenance
 
@@ -40,7 +41,7 @@ Open [the local site](http://127.0.0.1:5173/). Run `npm run typecheck` for TypeS
 2. On desktop, select a station or scroll to advance through the timeline. On phones, tap a station to update the ticket, then scroll the page normally.
 3. Hover over or focus each featured project, then activate it. Try the DeepTrace comparison, Deadline Zero timer, Convene checklist, AeroSafe takeoff, complaint workflow and portfolio archive. Escape should close the dialog and restore focus.
 4. Play the memory and sequence games, scrub the sample price chart, adjust the air quality slider, and drag or tap a shirt to add one item. The project previews and playground run in the browser with illustrative data. The frame comparison uses a visual filter. The project links open the original applications where available.
-5. Select a sticky note to pin or unpin a skill. Follow a related project, hover over or focus a trophy, swipe the certificate deck, and check **Fan**, **List** and **Inspect**. Use the arrow buttons for keyboard navigation through the deck.
+5. Select a sticky note to pin or unpin a skill. Follow a related project, hover over or focus a trophy, swipe the certificate deck left or right on phones, and check **Fan**, **List** and **Inspect**. Use the arrow buttons for keyboard navigation through the deck.
 6. Enable reduced motion in the operating system and reload. Check that navigation, the skill picker, demos and certificates remain usable without automatic movement.
 
 The playground shows each selected project's description above its demo. **View project image** swaps the demo screen for the saved screenshot, and **Back to game** restores the demo. Selecting another project also restores its demo. Skills appear as sticky notes on a pin board. Clicking one toggles its pin and shows related work. Trophy icons turn on hover or keyboard focus while their detail updates. Certificate cards use a dark backing when the dark theme is active.

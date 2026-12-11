@@ -1,4 +1,4 @@
-import { personalInfo } from '../data/portfolioData'
+import { personalInfo } from "../data/portfolioData";
 
 export default function Footer() {
   return (
@@ -9,5 +9,5 @@ export default function Footer() {
         </p>
       </div>
     </footer>
-  )
+  );
 }

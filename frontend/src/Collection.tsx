@@ -294,6 +294,7 @@ export function Certificates() {
                 </motion.button>
               );
             })}
+            <p className="swipeHint">Swipe left or right</p>
           </div>
           <div className="certificateInfo">
             <small>

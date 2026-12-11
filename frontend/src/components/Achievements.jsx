@@ -1,15 +1,15 @@
-import { Award } from 'lucide-react'
-import { achievements } from '../data/portfolioData'
+import { Award } from "lucide-react";
+import { achievements } from "../data/portfolioData";
 
 const DELAYS = [
-  'delay-100',
-  'delay-150',
-  'delay-200',
-  'delay-250',
-  'delay-300',
-  'delay-350',
-  'delay-400',
-]
+  "delay-100",
+  "delay-150",
+  "delay-200",
+  "delay-250",
+  "delay-300",
+  "delay-350",
+  "delay-400",
+];
 
 export default function Achievements() {
   return (
@@ -51,5 +51,5 @@ export default function Achievements() {
         </div>
       </div>
     </section>
-  )
+  );
 }

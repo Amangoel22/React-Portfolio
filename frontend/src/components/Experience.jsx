@@ -1,12 +1,12 @@
-'use client'
+"use client";
 
-import { Briefcase, GraduationCap, Star } from 'lucide-react'
-import TimelineItem from './TimelineItem'
+import { Briefcase, GraduationCap, Star } from "lucide-react";
+import TimelineItem from "./TimelineItem";
 import {
   workExperience,
   positionsOfResponsibility,
   education,
-} from '../data/portfolioData'
+} from "../data/portfolioData";
 
 function TimelineSection({ icon: Icon, title, items, getProps }) {
   return (
@@ -15,7 +15,9 @@ function TimelineSection({ icon: Icon, title, items, getProps }) {
         <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 transition-transform duration-500 hover:rotate-6 hover:scale-110">
           <Icon className="w-5 h-5" />
         </span>
-        <h3 className="text-2xl font-bold text-gray-900 dark:text-white">{title}</h3>
+        <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
+          {title}
+        </h3>
       </div>
 
       <div className="relative ml-3 md:ml-4 space-y-12">
@@ -29,7 +31,7 @@ function TimelineSection({ icon: Icon, title, items, getProps }) {
         ))}
       </div>
     </div>
-  )
+  );
 }
 
 export default function Experience() {
@@ -88,5 +90,5 @@ export default function Experience() {
         </div>
       </div>
     </section>
-  )
+  );
 }

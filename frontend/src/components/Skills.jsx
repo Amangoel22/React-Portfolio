@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { skills } from "../data/portfolioData";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { TbApi } from 'react-icons/tb'
+import { TbApi } from "react-icons/tb";
 
 function SkillItem({ skill, index }) {
-  const Icon = skill.icon
+  const Icon = skill.icon;
 
   return (
     <div
@@ -12,23 +12,18 @@ function SkillItem({ skill, index }) {
       className="animate-chip-pop flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-gray-800/50 border border-gray-100 dark:border-gray-700/50"
     >
       <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/30 dark:to-indigo-900/30 flex items-center justify-center flex-shrink-0">
-
-        {typeof Icon === 'function' ? (
+        {typeof Icon === "function" ? (
           <Icon className="text-2xl text-blue-500" />
         ) : (
-          <FontAwesomeIcon
-            icon={Icon}
-            className="text-2xl text-blue-500"
-          />
+          <FontAwesomeIcon icon={Icon} className="text-2xl text-blue-500" />
         )}
-
       </div>
 
       <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
         {skill.name}
       </span>
     </div>
-  )
+  );
 }
 
 const DELAYS = ["delay-100", "delay-200", "delay-300", "delay-400"];

@@ -1,20 +1,20 @@
-'use client'
+"use client";
 
-import { useRef, useState } from 'react'
-import { ExternalLink, BadgeCheck, Calendar, X } from 'lucide-react'
-import { certificates } from '../data/portfolioData'
+import { useRef, useState } from "react";
+import { ExternalLink, BadgeCheck, Calendar, X } from "lucide-react";
+import { certificates } from "../data/portfolioData";
 
 const DELAYS = [
-  'delay-100',
-  'delay-200',
-  'delay-300',
-  'delay-100',
-  'delay-200',
-  'delay-300',
-]
+  "delay-100",
+  "delay-200",
+  "delay-300",
+  "delay-100",
+  "delay-200",
+  "delay-300",
+];
 
 export default function Certificates() {
-  const [fullscreenImage, setFullscreenImage] = useState(null)
+  const [fullscreenImage, setFullscreenImage] = useState(null);
 
   return (
     <section
@@ -68,33 +68,33 @@ export default function Certificates() {
         </div>
       )}
     </section>
-  )
+  );
 }
 
 function CertificateCard({ cert, delay, onImageClick }) {
-  const cardRef = useRef(null)
+  const cardRef = useRef(null);
 
   const isFinePointer =
-    typeof window !== 'undefined' &&
+    typeof window !== "undefined" &&
     window.matchMedia &&
-    window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   const handleMove = (e) => {
-    if (!isFinePointer) return
-    const el = cardRef.current
-    if (!el) return
-    const rect = el.getBoundingClientRect()
-    const x = (e.clientX - rect.left) / rect.width - 0.5
-    const y = (e.clientY - rect.top) / rect.height - 0.5
-    el.style.setProperty('--rx', `${(-y * 6).toFixed(2)}deg`)
-    el.style.setProperty('--ry', `${(x * 8).toFixed(2)}deg`)
-  }
+    if (!isFinePointer) return;
+    const el = cardRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    el.style.setProperty("--rx", `${(-y * 6).toFixed(2)}deg`);
+    el.style.setProperty("--ry", `${(x * 8).toFixed(2)}deg`);
+  };
   const handleLeave = () => {
-    const el = cardRef.current
-    if (!el) return
-    el.style.setProperty('--rx', '0deg')
-    el.style.setProperty('--ry', '0deg')
-  }
+    const el = cardRef.current;
+    if (!el) return;
+    el.style.setProperty("--rx", "0deg");
+    el.style.setProperty("--ry", "0deg");
+  };
 
   return (
     <div
@@ -103,18 +103,18 @@ function CertificateCard({ cert, delay, onImageClick }) {
       onMouseLeave={handleLeave}
       style={{
         transform:
-          'perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))',
+          "perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))",
       }}
       className={`group relative bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-700 transition-[transform,box-shadow,border-color] duration-500 hover:shadow-2xl hover:shadow-blue-500/15 hover:border-blue-300/70 dark:hover:border-blue-700/70 flex flex-col animate-on-scroll fade-up ${delay}`}
     >
       <div className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-tr from-blue-500/0 via-blue-500/10 to-indigo-500/20 blur-xl" />
 
-      <div 
+      <div
         className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-gray-900 dark:to-gray-800 cursor-pointer"
         onClick={() => onImageClick(cert.image)}
       >
         <img
-          src={cert.image || '/placeholder.svg'}
+          src={cert.image || "/placeholder.svg"}
           alt={`${cert.title} certificate`}
           className="w-full h-full object-contain p-2 transition-transform duration-700 group-hover:scale-105"
         />
@@ -160,5 +160,5 @@ function CertificateCard({ cert, delay, onImageClick }) {
         </p>
       </div>
     </div>
-  )
+  );
 }

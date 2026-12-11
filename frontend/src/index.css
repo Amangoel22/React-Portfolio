@@ -1051,6 +1051,29 @@ h2 {
 .ticketBody p {
   margin: 0 0 10px;
 }
+.leadershipRole + .leadershipRole {
+  border-top: 1px solid #1b1b1b55;
+  margin-top: 18px;
+  padding-top: 18px;
+}
+.leadershipRole h4 {
+  font-size: 1.05em;
+  margin: 0 0 4px;
+}
+.leadershipRole p {
+  margin: 0 0 3px;
+}
+.leadershipRole small {
+  display: block;
+  font-weight: 700;
+}
+.leadershipRole ul {
+  margin: 9px 0 0;
+  padding-left: 20px;
+}
+.leadershipRole li + li {
+  margin-top: 5px;
+}
 .ticket .stub {
   margin-top: 15px;
   padding-top: 15px;

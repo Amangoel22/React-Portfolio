@@ -1,7 +1,7 @@
-'use client'
+"use client";
 
-import { useRef } from 'react'
-import { Code, ExternalLink } from 'lucide-react'
+import { useRef } from "react";
+import { Code, ExternalLink } from "lucide-react";
 
 export default function ProjectCard({
   title,
@@ -11,31 +11,31 @@ export default function ProjectCard({
   image,
   liveUrl,
   codeUrl,
-  delay = '',
+  delay = "",
 }) {
-  const cardRef = useRef(null)
+  const cardRef = useRef(null);
 
   const isFinePointer =
-    typeof window !== 'undefined' &&
+    typeof window !== "undefined" &&
     window.matchMedia &&
-    window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   const handleMove = (e) => {
-    if (!isFinePointer) return
-    const el = cardRef.current
-    if (!el) return
-    const rect = el.getBoundingClientRect()
-    const x = (e.clientX - rect.left) / rect.width - 0.5
-    const y = (e.clientY - rect.top) / rect.height - 0.5
-    el.style.setProperty('--rx', `${(-y * 6).toFixed(2)}deg`)
-    el.style.setProperty('--ry', `${(x * 8).toFixed(2)}deg`)
-  }
+    if (!isFinePointer) return;
+    const el = cardRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    el.style.setProperty("--rx", `${(-y * 6).toFixed(2)}deg`);
+    el.style.setProperty("--ry", `${(x * 8).toFixed(2)}deg`);
+  };
   const handleLeave = () => {
-    const el = cardRef.current
-    if (!el) return
-    el.style.setProperty('--rx', '0deg')
-    el.style.setProperty('--ry', '0deg')
-  }
+    const el = cardRef.current;
+    if (!el) return;
+    el.style.setProperty("--rx", "0deg");
+    el.style.setProperty("--ry", "0deg");
+  };
 
   return (
     <div
@@ -44,7 +44,7 @@ export default function ProjectCard({
       onMouseLeave={handleLeave}
       style={{
         transform:
-          'perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))',
+          "perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))",
       }}
       className={`group relative bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-700 transition-[transform,box-shadow,border-color] duration-500 hover:shadow-2xl hover:shadow-blue-500/15 hover:border-blue-300/70 dark:hover:border-blue-700/70 flex flex-col animate-on-scroll fade-up ${delay}`}
     >
@@ -53,7 +53,7 @@ export default function ProjectCard({
       {image ? (
         <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-gray-900 dark:to-gray-800">
           <img
-            src={image || '/placeholder.svg'}
+            src={image || "/placeholder.svg"}
             alt={title}
             className="w-full h-full object-contain p-2 transition-transform duration-700 group-hover:scale-105"
           />
@@ -122,5 +122,5 @@ export default function ProjectCard({
         </p>
       </div>
     </div>
-  )
+  );
 }

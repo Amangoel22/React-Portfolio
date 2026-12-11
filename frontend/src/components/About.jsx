@@ -1,5 +1,5 @@
 "use client";
-import { SiLeetcode } from 'react-icons/si'
+import { SiLeetcode } from "react-icons/si";
 import { MapPin, Mail } from "lucide-react";
 import { personalInfo } from "../data/portfolioData";
 
@@ -85,11 +85,11 @@ export default function About() {
                 const Wrapper = item.href ? "a" : "div";
                 const props = item.href
                   ? {
-                    href: item.href,
-                    ...(item.external
-                      ? { target: "_blank", rel: "noopener noreferrer" }
-                      : {}),
-                  }
+                      href: item.href,
+                      ...(item.external
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {}),
+                    }
                   : {};
                 return (
                   <Wrapper

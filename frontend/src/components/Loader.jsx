@@ -1,16 +1,16 @@
-'use client'
+"use client";
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect } from "react";
 
 export default function Loader() {
-  const [visible, setVisible] = useState(true)
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    const timer = setTimeout(() => setVisible(false), 1100)
-    return () => clearTimeout(timer)
-  }, [])
+    const timer = setTimeout(() => setVisible(false), 1100);
+    return () => clearTimeout(timer);
+  }, []);
 
-  if (!visible) return null
+  if (!visible) return null;
 
   return (
     <div
@@ -27,5 +27,5 @@ export default function Loader() {
         </div>
       </div>
     </div>
-  )
+  );
 }
