@@ -730,31 +730,29 @@ h3 {
     overflow: hidden;
   }
   .journeySticky .stations {
-    display: flex;
+    display: grid;
     flex: none;
-    gap: 10px;
+    gap: 4px;
     width: 100%;
-    overflow-x: auto;
-    padding: 4px 2px 10px;
+    max-height: 25svh;
+    overflow-y: hidden;
+    padding: 4px 0;
   }
   .journeySticky .stations button {
-    flex: none;
-    width: auto;
-    min-height: 0;
-    padding: 9px 12px;
-    font-size: 15px;
-    border: 1px solid currentColor;
-    border-radius: 30px;
-    white-space: nowrap;
+    min-height: 42px;
+    padding-left: 58px;
+    font-size: 17px;
+    text-align: left;
   }
-  .journeySticky .stations button[aria-pressed="true"] {
-    background: var(--yellow);
-    color: var(--black);
-    text-decoration: none;
+  .journeySticky .stations button::before {
+    left: 17px;
+    width: 16px;
+    height: 16px;
   }
-  .journeySticky .stations button::before,
   .journeySticky .rail {
-    display: none;
+    display: block;
+    top: 24px;
+    bottom: 24px;
   }
   .journeySticky .ticket {
     display: block;

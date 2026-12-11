@@ -314,6 +314,7 @@ const stops = [
 export function Journey() {
   const [selected, select] = useState(0);
   const ref = useRef<HTMLElement>(null);
+  const stationsRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     function arrive() {
       const b = ref.current!.getBoundingClientRect();
@@ -332,6 +333,18 @@ export function Journey() {
     window.addEventListener("scroll", arrive);
     return () => window.removeEventListener("scroll", arrive);
   }, []);
+  useEffect(() => {
+    if (innerWidth > 760) return;
+    const list = stationsRef.current!;
+    const active = list.querySelector<HTMLButtonElement>(
+      '[aria-pressed="true"]',
+    );
+    if (active)
+      list.scrollTo({
+        top: active.offsetTop - list.clientHeight / 2 + active.clientHeight / 2,
+        behavior: "smooth",
+      });
+  }, [selected]);
   function choose(index: number) {
     select(index);
     const section = ref.current!;
@@ -352,7 +365,7 @@ export function Journey() {
           Education.
         </h2>
         <div className="route">
-          <div className="stations">
+          <div className="stations" ref={stationsRef}>
             <div className="rail">
               <motion.div
                 className="timelineMarker"
