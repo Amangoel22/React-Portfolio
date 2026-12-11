@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { motion } from "motion/react";
 import { Braces, Database, Wrench, Users, Server, Layout } from "lucide-react";
 import {
@@ -210,32 +210,59 @@ const labels = [
   "Olympiad",
 ];
 export function Shelf() {
-  const [selected, pick] = useState(0);
+  const [hovered, hover] = useState<{ index: number; shift: number } | null>(
+    null,
+  );
+  const [pinned, pin] = useState<{ index: number; shift: number } | null>(null);
+  const active = hovered ?? pinned;
+  function target(index: number, button: HTMLButtonElement) {
+    const bounds = button.getBoundingClientRect();
+    const shelf = button.parentElement!.getBoundingClientRect();
+    const cardWidth = Math.min(330, window.innerWidth * 0.82);
+    const center = bounds.left + bounds.width / 2;
+    const safeCenter = Math.max(
+      shelf.left + cardWidth / 2,
+      Math.min(center, shelf.right - cardWidth / 2),
+    );
+    return { index, shift: safeCenter - center };
+  }
   return (
     <section id="achievements" className="wrap chapter">
       <h2>Trophy shelf.</h2>
-      <div aria-live="polite" className="prizeArea">
-        <motion.p
-          className="script prize"
-          key={selected}
-          initial={{ rotate: 4, scale: 0.85 }}
-          animate={{ rotate: -2, scale: 1 }}
-        >
-          {achievements[selected].split("|").map((line) => (
-            <span key={line}>{line}</span>
-          ))}
-        </motion.p>
-      </div>
       <div className="shelf">
         {items.map((Icon, i) => (
           <button
             key={i}
-            aria-pressed={selected === i}
-            onPointerEnter={() => pick(i)}
-            onFocus={() => pick(i)}
-            onClick={() => pick(i)}
+            aria-pressed={active?.index === i}
+            aria-label={`${labels[i]}: ${achievements[i].replaceAll("|", " ")}`}
+            style={
+              {
+                "--trophy-shift": `${active?.index === i ? active.shift : 0}px`,
+              } as CSSProperties
+            }
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse")
+                hover(target(i, event.currentTarget));
+            }}
+            onPointerLeave={() => hover(null)}
+            onClick={(event) => {
+              const next = target(i, event.currentTarget);
+              pin(pinned?.index === i ? null : next);
+            }}
           >
-            <Icon strokeWidth={1.35} />
+            <span className="trophyFlip">
+              <span className="trophyFront">
+                <Icon aria-hidden="true" strokeWidth={1.35} />
+              </span>
+              <span
+                className="trophyBack script"
+                aria-hidden={active?.index !== i}
+              >
+                {achievements[i].split("|").map((line) => (
+                  <span key={line}>{line}</span>
+                ))}
+              </span>
+            </span>
             <b>{labels[i]}</b>
           </button>
         ))}

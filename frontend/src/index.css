@@ -720,14 +720,6 @@ h3 {
   .journeySticky .ticketBody {
     overflow: visible;
   }
-  .journeySticky .timelineMarker {
-    display: none;
-  }
-  .journeySticky .stations button[aria-pressed="true"]::before {
-    background: var(--yellow);
-    border-color: var(--yellow);
-    box-shadow: 0 0 0 3px var(--black);
-  }
 }
 
 .stations {
@@ -754,10 +746,22 @@ h3 {
   border-radius: 50%;
   width: 20px;
   height: 20px;
+  transition:
+    background 0.2s,
+    width 0.2s,
+    height 0.2s;
 }
 .stations button[aria-pressed="true"] {
   text-decoration: underline var(--fire) 4px;
   text-underline-offset: 6px;
+}
+.stations button[aria-pressed="true"]::before {
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  background: var(--yellow);
+  border-color: var(--black);
+  box-shadow: 2px 3px var(--black);
 }
 .rail {
   position: absolute;
@@ -766,18 +770,6 @@ h3 {
   bottom: 26px;
   width: 8px;
   background: var(--fire);
-}
-.timelineMarker {
-  position: absolute;
-  left: 50%;
-  translate: -50% -50%;
-  z-index: 2;
-  background: var(--yellow);
-  border: var(--line);
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  box-shadow: 2px 3px var(--black);
 }
 .ticket {
   background: var(--mint);

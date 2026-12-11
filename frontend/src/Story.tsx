@@ -288,7 +288,7 @@ const stops = [
     body: [e.institution, e.grade],
   })),
   ...[...workExperience].reverse().map((e, i) => ({
-    name: ["DRDO", "Airports Authority of India (AAI)", "TO THE NEW"][i],
+    name: ["DRDO", "Airports Authority of India", "TO THE NEW"][i],
     period: e.period,
     title: e.title,
     body: [
@@ -350,12 +350,7 @@ export function Journey() {
         </h2>
         <div className="route">
           <div className="stations">
-            <div className="rail">
-              <motion.div
-                className="timelineMarker"
-                animate={{ top: (selected * 100) / (stops.length - 1) + "%" }}
-              />
-            </div>
+            <div className="rail" />
             {stops.map((station, i) => (
               <button
                 id={station.name === "Leadership" ? "leadership" : undefined}
