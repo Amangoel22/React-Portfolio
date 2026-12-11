@@ -314,9 +314,9 @@ const stops = [
 export function Journey() {
   const [selected, select] = useState(0);
   const ref = useRef<HTMLElement>(null);
-  const stationsRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     function arrive() {
+      if (innerWidth <= 760) return;
       const b = ref.current!.getBoundingClientRect();
       const progress = Math.max(
         0,
@@ -333,20 +333,9 @@ export function Journey() {
     window.addEventListener("scroll", arrive);
     return () => window.removeEventListener("scroll", arrive);
   }, []);
-  useEffect(() => {
-    if (innerWidth > 760) return;
-    const list = stationsRef.current!;
-    const active = list.querySelector<HTMLButtonElement>(
-      '[aria-pressed="true"]',
-    );
-    if (active)
-      list.scrollTo({
-        top: active.offsetTop - list.clientHeight / 2 + active.clientHeight / 2,
-        behavior: "smooth",
-      });
-  }, [selected]);
   function choose(index: number) {
     select(index);
+    if (innerWidth <= 760) return;
     const section = ref.current!;
     const top = scrollY + section.getBoundingClientRect().top;
     const distance = section.offsetHeight - innerHeight;
@@ -365,7 +354,7 @@ export function Journey() {
           Education.
         </h2>
         <div className="route">
-          <div className="stations" ref={stationsRef}>
+          <div className="stations">
             <div className="rail">
               <motion.div
                 className="timelineMarker"
@@ -386,7 +375,6 @@ export function Journey() {
           <motion.article
             key={selected}
             className="ticket"
-            data-lenis-prevent
             initial={{ rotate: -4, y: 15 }}
             animate={{ rotate: 1, y: 0 }}
           >

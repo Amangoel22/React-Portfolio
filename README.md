@@ -37,7 +37,7 @@ Open [the local site](http://127.0.0.1:5173/). Run `npm run typecheck` for TypeS
 ### Interaction checks
 
 1. Open the home page on both a phone and a desktop. Try the theme switch, the section index and the draggable props. Move the pointer across the portrait, then scroll to About. Flip the photo and switch between Developer, Writer and Gamer.
-2. Select a station to inspect its ticket, then scroll to continue through the remaining stations. On a phone, the stations remain a vertical timeline and the list follows the active station while the ticket stays visible. Scroll over the ticket to read longer entries inside it.
+2. On desktop, select a station or scroll to advance through the timeline. On phones, tap a station to update the ticket, then scroll the page normally.
 3. Hover over or focus each featured project, then activate it. Try the DeepTrace comparison, Deadline Zero timer, Convene checklist, AeroSafe takeoff, complaint workflow and portfolio archive. Escape should close the dialog and restore focus.
 4. Play the memory and sequence games, scrub the sample price chart, adjust the air quality slider, and drag or tap a shirt to add one item. The project previews and playground run in the browser with illustrative data. The frame comparison uses a visual filter. The project links open the original applications where available.
 5. Select a sticky note to pin or unpin a skill. Follow a related project, hover over or focus a trophy, swipe the certificate deck, and check **Fan**, **List** and **Inspect**. Use the arrow buttons for keyboard navigation through the deck.
