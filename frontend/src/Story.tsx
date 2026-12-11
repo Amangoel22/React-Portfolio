@@ -8,7 +8,6 @@ import {
   NotebookPen,
   Coffee,
   RotateCw,
-  TrainFront,
   MapPin,
   Github,
   Linkedin,
@@ -52,21 +51,19 @@ function Portrait() {
     };
     window.addEventListener("pointermove", follow);
     const context = gsap.context(() => {
-      gsap.utils
-        .toArray<HTMLElement>(".prop")
-        .forEach((el, i) =>
-          gsap.to(el, {
-            xPercent: i % 2 ? -110 : 110,
-            yPercent: i % 2 ? -145 : 130,
-            rotation: i % 2 ? -48 : 56,
-            scrollTrigger: {
-              trigger: node.parentElement!,
-              start: "top top",
-              end: "75% top",
-              scrub: true,
-            },
-          }),
-        );
+      gsap.utils.toArray<HTMLElement>(".prop").forEach((el, i) =>
+        gsap.to(el, {
+          xPercent: i % 2 ? -110 : 110,
+          yPercent: i % 2 ? -145 : 130,
+          rotation: i % 2 ? -48 : 56,
+          scrollTrigger: {
+            trigger: node.parentElement!,
+            start: "top top",
+            end: "75% top",
+            scrub: true,
+          },
+        }),
+      );
     }, node);
     return () => {
       context.revert();
@@ -199,15 +196,15 @@ export function Hero() {
 const bios = [
   [
     "Developer",
-    "I’m a computer science student at GGSIPU in Delhi. I like building full-stack tools, from a complaint portal at DRDO to AI projects and apps for planning events.",
+    "I’m a curious developer who enjoys turning messy ideas into simple, useful experiences. I care about the little details that make something feel good to use.",
   ],
   [
     "Writer",
-    "I like telling stories on and off the screen. At Wordsmith, our literary club, I’ve written for the college newsletter and helped organize Vakyasangram and AnimeXcon.",
+    "I love finding the right words for an idea. Writing helps me slow down, notice more, and tell stories that people actually want to read.",
   ],
   [
     "Gamer",
-    "I love the moment a pattern clicks. That curiosity spilled into two browser games about memory and sequence. Try them in the playground.",
+    "I love playing games, getting lost in new worlds, and figuring out how they work. A good game always gives me one more reason to keep exploring.",
   ],
 ];
 export function About() {
@@ -231,7 +228,7 @@ export function About() {
           <span className={"photo " + (flip ? "back" : "")}>
             <img src={me.portfolioImage} alt="Aman Goel" />
             <span className="script">
-              I helped lead three national hackathons with CodeGeeks.
+              Curious mind. Many stories. Always building.
             </span>
           </span>
           <span className="script">
@@ -284,22 +281,22 @@ export function About() {
   );
 }
 const stops = [
-  ...[...education]
-    .reverse()
-    .map((e, i) => ({
-      name: i ? "GGSIPU" : "Goodley Public School",
-      period: e.period,
-      title: e.title,
-      body: [e.institution, e.grade],
-    })),
-  ...[...workExperience]
-    .reverse()
-    .map((e, i) => ({
-      name: ["DRDO", "AAI", "TO THE NEW"][i],
-      period: e.period,
-      title: e.title,
-      body: [e.organisation, e.description].filter(Boolean),
-    })),
+  ...[...education].reverse().map((e, i) => ({
+    name: i ? "GGSIPU" : "Goodley Public School",
+    period: e.period,
+    title: e.title,
+    body: [e.institution, e.grade],
+  })),
+  ...[...workExperience].reverse().map((e, i) => ({
+    name: ["DRDO", "AAI", "TO THE NEW"][i],
+    period: e.period,
+    title: e.title,
+    body: [
+      e.organisation,
+      e.id === "we-1" ? "Noida" : "Delhi",
+      e.description,
+    ].filter(Boolean),
+  })),
   {
     name: "Leadership",
     title: "Beyond the classroom",
@@ -317,13 +314,16 @@ const stops = [
 export function Journey() {
   const [selected, select] = useState(0),
     [pinned, pin] = useState(false);
-  const ref = useRef<HTMLDivElement>(null),
+  const ref = useRef<HTMLElement>(null),
     reduced = useReducedMotion();
   useEffect(() => {
     if (pinned || reduced) return;
     function arrive() {
       const b = ref.current!.getBoundingClientRect();
-      const progress = (innerHeight * 0.53 - b.top) / b.height;
+      const progress = Math.max(
+        0,
+        Math.min(1, -b.top / (b.height - innerHeight)),
+      );
       select(
         Math.max(
           0,
@@ -337,60 +337,59 @@ export function Journey() {
   }, [pinned, reduced]);
   const stop = stops[selected];
   return (
-    <section id="experience" className="chapter wrap">
-      <h2>
-        Experience &amp;
-        <br />
-        education.
-      </h2>
-      <div className="route">
-        <div className="stations" ref={ref}>
-          <div className="rail">
-            <motion.div
-              className="train"
-              animate={{ top: (selected * 100) / (stops.length - 1) + "%" }}
-            >
-              <TrainFront />
-            </motion.div>
-          </div>
-          {stops.map((station, i) => (
-            <button
-              id={station.name === "Leadership" ? "leadership" : undefined}
-              key={station.name}
-              aria-pressed={i === selected}
-              onClick={() => {
-                pin(true);
-                select(i);
-              }}
-            >
-              {station.name}
-            </button>
-          ))}
-        </div>
-        <motion.article
-          key={selected}
-          className="ticket"
-          initial={{ rotate: -4, y: 15 }}
-          animate={{ rotate: 1, y: 0 }}
-        >
-          <div className="between">
-            <small>DELHI / {String(selected + 1).padStart(2, "0")}</small>
-            <TrainFront />
-          </div>
-          <h3>{stop.title}</h3>
-          <b>{stop.period}</b>
-          <div className="ticketBody" data-lenis-prevent>
-            {stop.body.map((p) => (
-              <p key={p}>{p}</p>
+    <section id="experience" className="journeyTrack" ref={ref}>
+      <div className="journeySticky wrap">
+        <h2>
+          Experience &amp;
+          <br />
+          Education.
+        </h2>
+        <div className="route">
+          <div className="stations">
+            <div className="rail">
+              <motion.div
+                className="timelineMarker"
+                animate={{ top: (selected * 100) / (stops.length - 1) + "%" }}
+              />
+            </div>
+            {stops.map((station, i) => (
+              <button
+                id={station.name === "Leadership" ? "leadership" : undefined}
+                key={station.name}
+                aria-pressed={i === selected}
+                onClick={() => {
+                  pin(true);
+                  select(i);
+                }}
+              >
+                {station.name}
+              </button>
             ))}
           </div>
-          <div className="stub">
-            <i />
-            {pinned && !reduced && (
-              <button onClick={() => pin(false)}>Follow scroll ↕</button>
-            )}
-          </div>
-        </motion.article>
+          <motion.article
+            key={selected}
+            className="ticket"
+            initial={{ rotate: -4, y: 15 }}
+            animate={{ rotate: 1, y: 0 }}
+          >
+            <div className="between">
+              <small>CHAPTER {String(selected + 1).padStart(2, "0")}</small>
+            </div>
+            <h3>{stop.title}</h3>
+            <b>{stop.period}</b>
+            <div className="ticketBody" data-lenis-prevent>
+              {stop.body.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+            <div className="stub">
+              <i />
+              {pinned && !reduced && (
+                <button onClick={() => pin(false)}>Follow scroll ↕</button>
+              )}
+            </div>
+          </motion.article>
+        </div>
       </div>
     </section>
   );

@@ -186,7 +186,7 @@
 }
 .pass {
   display: flex;
-  align-items: center;
+  align-items: start;
   gap: 3cqw;
   justify-content: center;
   width: 53%;
@@ -493,7 +493,7 @@ input[type="range"] {
   display: grid;
   grid-template-columns: 45% 47%;
   justify-content: space-between;
-  align-items: center;
+  align-items: start;
 }
 .cabinet > div:first-child > button {
   width: 100%;
@@ -510,7 +510,6 @@ input[type="range"] {
 .cabinet > div > button[aria-pressed="true"],
 .cabinet > div > button:hover {
   color: var(--yellow);
-  padding-left: 12px;
 }
 .cabinet .row {
   margin-top: 28px;
@@ -526,6 +525,32 @@ input[type="range"] {
   border: 3px solid;
   border-radius: 30px;
   rotate: 1deg;
+}
+.playgroundWork {
+  display: grid;
+  gap: 28px;
+}
+.playgroundInfo {
+  animation: pop 0.3s;
+}
+.playgroundInfo h3 {
+  font-size: clamp(24px, 2.6vw, 36px);
+  margin-bottom: 10px;
+}
+.playgroundInfo p {
+  font-size: 16px;
+  line-height: 1.55;
+  max-width: 56ch;
+  margin-bottom: 18px;
+}
+.playgroundInfo .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--yellow);
+}
+.playgroundInfo .chip:is(:hover, [aria-pressed="true"]) {
+  color: var(--black);
 }
 .machine > .between {
   font-size: 32px;
@@ -546,6 +571,14 @@ input[type="range"] {
 .screen .chip {
   color: #191916;
   background: var(--yellow);
+}
+.playgroundImage {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  margin: auto;
+  border-radius: 9px;
 }
 .memory,
 .pads {

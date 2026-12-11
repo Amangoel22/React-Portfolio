@@ -70,7 +70,6 @@ function Navigation() {
       <header className={"mast " + (current ? "compact" : "")}>
         <div className="wrap bar">
           <a className="logo" href="#home" onClick={() => toggle(false)}>
-            <img src="/mark.svg" alt="" />
             Aman Goel
           </a>
           <nav>

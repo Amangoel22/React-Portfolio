@@ -614,7 +614,17 @@ function Shop() {
           data-drag
           drag
           dragSnapToOrigin
-          onTap={add}
+          onTap={(_, info) => {
+            if (!info.point) return;
+            const b = cart.current!.getBoundingClientRect();
+            if (
+              info.point.x < b.left ||
+              info.point.x > b.right ||
+              info.point.y < b.top ||
+              info.point.y > b.bottom
+            )
+              add();
+          }}
           onDragEnd={(_, info) => {
             const b = cart.current!.getBoundingClientRect();
             if (
@@ -647,6 +657,7 @@ const arcade = [
 ];
 export function Playground() {
   const [game, select] = useState(0);
+  const [imageOpen, showImage] = useState(false);
   useEffect(() => {
     function jump() {
       const index = arcade.findIndex(
@@ -672,7 +683,10 @@ export function Playground() {
                 data-project={minorProjects[index].title}
                 key={index}
                 aria-pressed={game === i}
-                onClick={() => select(i)}
+                onClick={() => {
+                  select(i);
+                  showImage(false);
+                }}
               >
                 {minorProjects[index].title}
                 <ArrowRight />
@@ -680,13 +694,35 @@ export function Playground() {
             ))}
             <Links project={project} />
           </div>
-          <div className="machine">
-            <div className="screen" key={game}>
-              <Demo />
+          <div className="playgroundWork">
+            <div className="playgroundInfo" key={project.id}>
+              <h3>{project.title}</h3>
+              <p>{project.description}</p>
+              <button
+                className="chip"
+                aria-pressed={imageOpen}
+                onClick={() => showImage(!imageOpen)}
+              >
+                {imageOpen ? "Back to game" : "View project image"}{" "}
+                <ArrowUpRight size={17} />
+              </button>
             </div>
-            <div className="between">
-              <span>✜</span>
-              <span>● ●</span>
+            <div className="machine">
+              <div className="screen" key={project.id + String(imageOpen)}>
+                {imageOpen ? (
+                  <img
+                    className="playgroundImage"
+                    src={project.image}
+                    alt={project.title + " project screenshot"}
+                  />
+                ) : (
+                  <Demo />
+                )}
+              </div>
+              <div className="between">
+                <span>✜</span>
+                <span>● ●</span>
+              </div>
             </div>
           </div>
         </div>
