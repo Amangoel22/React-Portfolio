@@ -288,7 +288,7 @@ const stops = [
     body: [e.institution, e.grade],
   })),
   ...[...workExperience].reverse().map((e, i) => ({
-    name: ["DRDO", "AAI", "TO THE NEW"][i],
+    name: ["DRDO", "Airports Authority of India (AAI)", "TO THE NEW"][i],
     period: e.period,
     title: e.title,
     body: [
@@ -312,12 +312,9 @@ const stops = [
   },
 ];
 export function Journey() {
-  const [selected, select] = useState(0),
-    [pinned, pin] = useState(false);
-  const ref = useRef<HTMLElement>(null),
-    reduced = useReducedMotion();
+  const [selected, select] = useState(0);
+  const ref = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (pinned || reduced) return;
     function arrive() {
       const b = ref.current!.getBoundingClientRect();
       const progress = Math.max(
@@ -334,7 +331,17 @@ export function Journey() {
     arrive();
     window.addEventListener("scroll", arrive);
     return () => window.removeEventListener("scroll", arrive);
-  }, [pinned, reduced]);
+  }, []);
+  function choose(index: number) {
+    select(index);
+    const section = ref.current!;
+    const top = scrollY + section.getBoundingClientRect().top;
+    const distance = section.offsetHeight - innerHeight;
+    window.scrollTo({
+      top: top + (distance * index) / (stops.length - 1),
+      behavior: "smooth",
+    });
+  }
   const stop = stops[selected];
   return (
     <section id="experience" className="journeyTrack" ref={ref}>
@@ -357,10 +364,7 @@ export function Journey() {
                 id={station.name === "Leadership" ? "leadership" : undefined}
                 key={station.name}
                 aria-pressed={i === selected}
-                onClick={() => {
-                  pin(true);
-                  select(i);
-                }}
+                onClick={() => choose(i)}
               >
                 {station.name}
               </button>
@@ -369,6 +373,7 @@ export function Journey() {
           <motion.article
             key={selected}
             className="ticket"
+            data-lenis-prevent
             initial={{ rotate: -4, y: 15 }}
             animate={{ rotate: 1, y: 0 }}
           >
@@ -384,9 +389,6 @@ export function Journey() {
             </div>
             <div className="stub">
               <i />
-              {pinned && !reduced && (
-                <button onClick={() => pin(false)}>Follow scroll ↕</button>
-              )}
             </div>
           </motion.article>
         </div>

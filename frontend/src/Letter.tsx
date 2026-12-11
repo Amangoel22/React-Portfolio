@@ -111,7 +111,7 @@ export default function Letter() {
               required
               name="message"
               aria-label="Message"
-              placeholder="I wanted to tell you…"
+              placeholder="I came across your profile and …"
               rows={4}
               maxLength={4000}
             />
