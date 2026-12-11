@@ -1,0 +1,243 @@
+.post {
+  margin-top: 50px;
+  position: relative;
+}
+.post:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 34px, #9b855226 34px 35px),
+    var(--soft);
+  z-index: -2;
+}
+.desk {
+  display: grid;
+  grid-template-columns: 46% 49%;
+  justify-content: space-between;
+  align-items: center;
+}
+.post h2 {
+  font-size: min(6.35vw, 94px);
+}
+.post h2 span {
+  color: var(--fire);
+}
+.stamps {
+  display: flex;
+  gap: 10px;
+  margin-top: 42px;
+  flex-wrap: wrap;
+}
+.stamps a {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  background: var(--yellow);
+  padding: 18px 12px;
+  color: #171715;
+  min-width: 80px;
+  font: 700 12px monospace;
+  rotate: -7deg;
+  transition: 0.26s;
+  mask: radial-gradient(
+      circle at 4px 4px,
+      transparent 2px,
+      black 2.5px
+    ) -4px -4px /
+    9px 9px;
+  border: 2px dashed;
+}
+.stamps a:nth-child(2) {
+  rotate: 7deg;
+  background: var(--blue);
+}
+.stamps a:nth-child(3) {
+  background: var(--mint);
+}
+.stamps a:last-child {
+  background: var(--lilac);
+  rotate: 4deg;
+}
+.stamps a:hover,
+.stamps a:focus-visible {
+  rotate: 0deg;
+  translate: 0 -10px;
+}
+.stamps svg {
+  width: 36px;
+  height: 36px;
+}
+.paperArea {
+  position: relative;
+  perspective: 1200px;
+}
+.letterPaper {
+  padding: clamp(24px, 4vw, 64px);
+  position: relative;
+  background: #fffdf6;
+  color: #23201c;
+  box-shadow: 0 12px 30px #321b1526;
+  rotate: 2deg;
+  transition:
+    transform 0.65s,
+    opacity 0.35s;
+  transform-origin: center;
+}
+.letterPaper .script,
+.thanks p {
+  font-size: clamp(32px, 4vw, 64px);
+}
+.seal,
+.envelope b {
+  background: var(--yellow);
+  border: 2px dashed;
+  width: 54px;
+  height: 62px;
+  padding: 7px;
+  rotate: 9deg;
+}
+.letterPaper input,
+.letterPaper textarea {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+  line-height: 36px;
+  font-size: 18px;
+}
+.letterPaper textarea {
+  background: repeating-linear-gradient(transparent 0 35px, #9f9c92 35px 36px);
+  margin: 22px auto;
+  resize: vertical;
+  min-height: 108px;
+}
+.letterPaper label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 750;
+  border-bottom: 1px solid #aaa497;
+  margin-top: 10px;
+}
+.letterPaper button {
+  margin-top: 30px;
+}
+.pen {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  bottom: 5%;
+  right: 7%;
+  rotate: -8deg;
+  fill: var(--lilac);
+}
+.fold form,
+.fly form {
+  transform: rotateX(75deg) scale(0.62);
+  opacity: 0;
+  pointer-events: none;
+}
+.envelope {
+  position: absolute;
+  top: 32%;
+  left: 19%;
+  width: 62%;
+  aspect-ratio: 1.6;
+  background: #f2ca83;
+  border: var(--line);
+  box-shadow: 4px 6px #181917;
+  animation: fold 0.7s both;
+}
+.envelope i {
+  position: absolute;
+  inset: 0;
+  background: #ffe3a3;
+  clip-path: polygon(0 0, 100% 0, 50% 66%);
+  transform-origin: top;
+  animation: flap 0.5s 0.45s both;
+}
+.envelope b {
+  position: absolute;
+  right: 5%;
+  top: 8%;
+  color: #171716;
+  display: grid;
+  place-items: center;
+  animation: stamp 0.55s 0.7s both;
+}
+@keyframes fold {
+  from {
+    transform: rotateX(-80deg);
+    opacity: 0;
+  }
+}
+@keyframes flap {
+  from {
+    transform: rotateX(175deg);
+  }
+}
+.flight,
+.thanks {
+  position: absolute;
+  inset: 0;
+}
+.flight svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.thanks {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  gap: 32px;
+  background: var(--paper);
+  rotate: -4deg;
+  box-shadow: 0 4px 28px #27183122;
+  animation: pop 0.4s;
+}
+.sending {
+  position: absolute;
+  bottom: 10%;
+  text-align: center;
+  width: 100%;
+}
+.error {
+  margin-top: 26px;
+  font-weight: bold;
+}
+@media (max-width: 900px) {
+  .desk {
+    grid-template-columns: 1fr;
+    gap: 68px;
+  }
+  .post h2 {
+    font-size: 11vw;
+  }
+  .stamps a {
+    min-width: 0;
+    font-size: 11px;
+    padding: 12px 7px;
+  }
+  .pen {
+    width: 34px;
+  }
+  .envelope b {
+    width: 42px;
+    height: 46px;
+  }
+}
+.stamps a {
+  mask: none;
+  border: 3px dotted #171715;
+  background-clip: padding-box;
+  outline: 2px solid #fffbef;
+  outline-offset: 0;
+}
+.stamps a:focus-visible {
+  outline: 3px solid #597be9;
+}

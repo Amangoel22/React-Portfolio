@@ -1,0 +1,343 @@
+.bench {
+  display: grid;
+  grid-template-columns: 26% 1fr;
+  gap: 20px;
+  padding: 20px;
+  background: #373635;
+  border-radius: 22px;
+  box-shadow: 0 9px #111;
+  color: #191916;
+}
+.drawers {
+  display: grid;
+  gap: 10px;
+}
+.drawers button {
+  background: #ede6da;
+  border: var(--line);
+  box-shadow: 0 4px #121212;
+  border-radius: 12px;
+  padding: 16px 10px;
+  font-size: clamp(16px, 1.7vw, 24px);
+  transition: 0.2s;
+}
+.drawers button:after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 6px;
+  background: #212023;
+  margin: 10px auto 0;
+  border-radius: 6px;
+}
+.drawers button[aria-pressed="true"] {
+  background: var(--yellow);
+  translate: 0 4px;
+  box-shadow: none;
+}
+.tray {
+  background: #f2eddf;
+  padding: 20px;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+}
+.stickers {
+  min-height: 210px;
+  position: relative;
+  flex: 1;
+  margin-block: 16px;
+  isolation: isolate;
+  background: radial-gradient(#221a1533 1.1px, transparent 1.2px) 0 0/14px 14px;
+}
+.stickers button,
+.stack button {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  background: var(--lilac);
+  color: #161716;
+  padding: 10px 18px;
+  border-radius: 30px;
+  border: var(--line);
+  box-shadow: 0 2px #191916;
+  font-size: 18px;
+}
+.stickers button:nth-child(3n) {
+  background: var(--blue);
+  border-radius: 10px;
+}
+.stickers button:nth-child(3n + 1) {
+  background: var(--yellow);
+}
+.stickers button:nth-child(4n) {
+  background: var(--mint);
+}
+.stickers button:hover {
+  outline: 3px solid var(--fire);
+}
+.stack {
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px;
+  border: 2px dashed #19191677;
+  border-radius: 10px;
+}
+.stack button {
+  position: static;
+  font-size: 15px;
+  padding: 6px 10px;
+  background: var(--mint);
+}
+.skillInfo {
+  margin-top: 18px;
+  gap: 15px;
+}
+.skillInfo button {
+  flex: none;
+}
+.matched:focus-visible,
+.matched:hover {
+  outline: 3px dashed var(--fire);
+  outline-offset: 8px;
+}
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  background: linear-gradient(
+    transparent calc(100% - 15px),
+    #df994f 0,
+    #b26733 100%
+  );
+  border-bottom: 3px solid #191916;
+  padding: 30px 0 15px;
+}
+.shelf button {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 8px;
+  position: relative;
+  perspective: 460px;
+}
+.shelf svg {
+  width: 80%;
+  max-width: 114px;
+  height: auto;
+  fill: var(--yellow);
+  stroke: #181715;
+  filter: drop-shadow(0 4px #ce7917);
+  transition: 0.4s;
+}
+.shelf button:nth-child(even) svg {
+  fill: var(--blue);
+  filter: drop-shadow(0 4px #598bbb);
+}
+.shelf button:nth-child(3n) svg {
+  fill: var(--fire);
+  filter: drop-shadow(0 4px #953911);
+}
+.shelf b {
+  background: #2b2825;
+  color: #fff2d3;
+  border-radius: 5px 5px 0 0;
+  width: 94%;
+  font-size: clamp(11px, 1.1vw, 16px);
+  padding: 6px 0;
+}
+.shelf button:hover svg {
+  filter: drop-shadow(0 0 18px #ffa918);
+  translate: 0 -10px;
+}
+.shelf button[aria-pressed="true"] svg {
+  transform: translateZ(88px) translateY(-20%) rotate(-9deg);
+  animation: trophy 0.62s;
+}
+@keyframes trophy {
+  from {
+    transform: translateZ(0) rotateY(-160deg);
+  }
+}
+.prize {
+  margin: 42px auto 0;
+  text-align: center;
+  max-width: 34ch;
+}
+.deck {
+  display: grid;
+  grid-template-columns: 48% 1fr;
+  gap: 9%;
+  align-items: center;
+  margin-top: 75px;
+}
+.deck h3,
+.deck p {
+  margin: 18px 0;
+}
+.pile {
+  aspect-ratio: 1.36;
+  position: relative;
+}
+.sheet,
+.fan button {
+  display: block;
+  padding: 10px;
+  background: white;
+  box-shadow: 0 6px 28px #1b152736;
+  border: 1px solid #d6cfbd;
+}
+.sheet {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sheet img,
+.fan img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.sheet[aria-hidden="true"] {
+  pointer-events: none;
+}
+.fan {
+  display: flex;
+  justify-content: center;
+  padding: 120px 0 90px;
+}
+.fan button {
+  flex: none;
+  width: 24%;
+  aspect-ratio: 1.4;
+  rotate: calc(var(--n) * 4deg);
+  translate: 0 calc(var(--n) * var(--n) * 2px);
+  transition:
+    rotate 0.3s,
+    scale 0.3s,
+    translate 0.3s;
+}
+.fan button + button {
+  margin-left: -17%;
+}
+.fan button:is(:hover, :focus-visible) {
+  z-index: 3;
+  scale: 1.22;
+  rotate: 0deg;
+  translate: 0 -42px;
+}
+.list {
+  margin-top: 30px;
+}
+.list button {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  font-size: clamp(16px, 2vw, 28px);
+  padding: 18px 0;
+  border-bottom: 1px solid;
+  width: 100%;
+}
+.list button:hover {
+  color: var(--fire);
+}
+.list small {
+  flex: none;
+  align-self: center;
+}
+@media (max-width: 960px) {
+  .shelf {
+    grid-template-columns: repeat(4, 1fr);
+    row-gap: 55px;
+    background: none;
+    border: 0;
+    padding-bottom: 0;
+  }
+  .shelf button {
+    border-bottom: 12px solid #c3834b;
+  }
+  .stickers button {
+    font-size: 15px;
+    padding: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .bench,
+  .deck {
+    grid-template-columns: 1fr;
+  }
+  .bench {
+    padding: 10px;
+    gap: 12px;
+  }
+  .drawers {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+  }
+  .drawers button {
+    font-size: 13px;
+    padding: 10px 0;
+  }
+  .drawers button:after {
+    height: 4px;
+    width: 32px;
+    margin-top: 6px;
+  }
+  .tray {
+    padding: 12px;
+    font-size: 14px;
+  }
+  .stickers button {
+    font-size: 14px;
+    padding: 9px;
+  }
+  .deck {
+    gap: 42px;
+    margin-top: 52px;
+  }
+  .pile {
+    width: 92%;
+    margin: auto;
+  }
+  .fan {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    padding: 48px 0;
+  }
+  .fan button:nth-child(n) {
+    width: 100%;
+    margin: 0;
+    rotate: calc(var(--n) * 1deg);
+    translate: none;
+  }
+  .fan button:hover {
+    scale: 1;
+  }
+  .shelf b {
+    font-size: 10px;
+  }
+  .prize {
+    min-height: 64px;
+  }
+  .list small {
+    font-size: 11px;
+  }
+}
+.related {
+  display: inline-block;
+  margin-right: 12px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 14px;
+}
+.matched:focus {
+  outline: 3px dashed var(--fire);
+  outline-offset: 7px;
+}

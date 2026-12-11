@@ -1,0 +1,697 @@
+.projectGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 5%;
+  row-gap: 58px;
+  padding-bottom: 85px;
+}
+.projectCard {
+  text-align: left;
+  min-width: 0;
+}
+.projectCard:nth-child(even) {
+  translate: 0 85px;
+}
+.projectCard .between {
+  padding-top: 16px;
+}
+.projectCard h3 {
+  font-size: clamp(24px, 2.9vw, 44px);
+}
+.projectCard small {
+  display: block;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.projectCard .between > svg {
+  border: 2px solid;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  padding: 7px;
+  transition: 0.25s;
+}
+.projectCard:is(:hover, :focus-visible) .between > svg {
+  background: var(--fire);
+  color: #161514;
+  rotate: 45deg;
+}
+.scene {
+  position: relative;
+  aspect-ratio: 1.55;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  overflow: hidden;
+  border: var(--line);
+  color: #191916;
+  container-type: inline-size;
+  isolation: isolate;
+}
+.scene:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#18171744 1px, transparent 1.3px) 0 0/5px 5px;
+  mask-image: linear-gradient(35deg, black, transparent 50%);
+  z-index: -1;
+}
+.scene > *,
+.scene svg {
+  position: absolute;
+  transition: transform 0.55s cubic-bezier(0.25, 1.4, 0.38, 1);
+}
+.scene svg {
+  width: 42%;
+  height: auto;
+  stroke-width: 1.5;
+}
+.trace {
+  background: var(--lilac);
+}
+.facePlate {
+  width: 40%;
+  aspect-ratio: 1;
+  background: #282432;
+  border-radius: 24%;
+  border: 0.7cqw solid;
+  box-shadow: 1.6cqw 1.6cqw;
+  rotate: -10deg;
+  overflow: hidden;
+}
+.facePlate svg {
+  color: #fff6e2;
+  width: 82%;
+  left: 9%;
+  top: 9%;
+  stroke-width: 1.2;
+}
+.facePlate i {
+  position: absolute;
+  top: 45%;
+  left: 0;
+  width: 100%;
+  height: 3%;
+  background: #c4ff96;
+  box-shadow: 0 0 24px #79fc8d;
+}
+.crosshair {
+  top: 5%;
+  right: 15%;
+  font: 8cqw var(--display);
+}
+.projectCard:is(:hover, :focus) .facePlate {
+  transform: rotate(10deg);
+}
+.projectCard:is(:hover, :focus) .facePlate i {
+  animation: scan 1.3s linear infinite alternate;
+}
+@keyframes scan {
+  0% {
+    top: 5%;
+  }
+  100% {
+    top: 91%;
+  }
+}
+.clock {
+  background: #ffae83;
+}
+.clockFace {
+  background: #fffbec;
+  width: 39%;
+  aspect-ratio: 1;
+  border: 1cqw solid;
+  border-radius: 50%;
+  rotate: 12deg;
+  box-shadow: 1.5cqw 1.6cqw;
+  left: 40%;
+}
+.clockFace svg {
+  width: 85%;
+  left: 7.5%;
+  top: 7.5%;
+}
+.clockFace i {
+  position: absolute;
+  width: 3%;
+  height: 30%;
+  left: 48.5%;
+  top: 24%;
+  background: #ff572e;
+  transform-origin: 50% 100%;
+}
+.taskList {
+  left: 20%;
+  rotate: -13deg;
+  display: grid;
+  gap: 1cqw;
+}
+.taskList span {
+  font-size: 3cqw;
+  padding: 1cqw 3cqw;
+  background: var(--yellow);
+  border: 0.5cqw solid;
+  border-radius: 1.8cqw;
+  transition: transform 0.55s;
+}
+.taskList svg {
+  position: static;
+  width: 4cqw;
+}
+.projectCard:is(:hover, :focus) .clockFace i {
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.projectCard:is(:hover, :focus) .taskList span {
+  transform: translateX(-5cqw) rotate(13deg);
+}
+.projectCard .taskList span:nth-child(2) {
+  transition-delay: 0.1s;
+}
+.projectCard .taskList span:nth-child(3) {
+  transition-delay: 0.2s;
+}
+.event {
+  background: var(--mint);
+}
+.event > svg {
+  width: 26%;
+  fill: #fff0bc;
+  top: 27%;
+}
+.pass {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  justify-content: center;
+  width: 53%;
+  height: 31%;
+  background: var(--yellow);
+  border: 0.7cqw solid;
+  border-radius: 2cqw;
+  box-shadow: 1cqw 1cqw;
+  font: 4.5cqw var(--display);
+  rotate: -14deg;
+}
+.pass svg {
+  position: static;
+  width: 19%;
+}
+.second {
+  background: #fff3d4;
+  rotate: 12deg;
+  translate: 0 6cqw;
+}
+.projectCard:is(:hover, :focus) .event > svg {
+  transform: translateY(-15cqw);
+}
+.projectCard:is(:hover, :focus) .pass {
+  transform: translate(-10cqw, 3cqw) rotate(-12deg);
+}
+.projectCard:is(:hover, :focus) .second {
+  transform: translate(12cqw, 4cqw) rotate(9deg);
+}
+.air {
+  background: var(--blue);
+}
+.air > svg {
+  fill: #fff9ec;
+  width: 22%;
+  left: 12%;
+  top: 10%;
+}
+.air > svg:nth-child(2) {
+  left: 71%;
+  top: 57%;
+}
+.air .trail {
+  width: 100%;
+  left: 0;
+  top: 8%;
+  fill: none;
+}
+.air > svg:last-child {
+  top: 23%;
+  left: 49%;
+  width: 28%;
+  fill: #ff7249;
+  rotate: 18deg;
+}
+.projectCard:is(:hover, :focus) .air > svg:last-child {
+  animation: fly 2.25s both infinite;
+}
+@keyframes fly {
+  0% {
+    translate: 0 0;
+  }
+  38% {
+    translate: 55cqw -40cqw;
+    rotate: -10deg;
+  }
+  39% {
+    opacity: 0;
+  }
+  40% {
+    translate: -85cqw 23cqw;
+    opacity: 0;
+  }
+  43% {
+    opacity: 1;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+.files {
+  background: var(--yellow);
+}
+.files svg:first-child {
+  fill: #ff794d;
+  rotate: 8deg;
+  top: 22%;
+}
+.files svg:nth-child(2) {
+  fill: #fff9e5;
+  rotate: -13deg;
+  width: 31%;
+  left: 27%;
+  top: 14%;
+}
+.files span {
+  font: 4cqw var(--display);
+  background: #fff7e9;
+  color: #ac2c1e;
+  border: 0.6cqw double;
+  padding: 1cqw 2cqw;
+  rotate: 8deg;
+  left: 45%;
+  top: 55%;
+}
+.projectCard:is(:hover, :focus) .files svg:nth-child(2) {
+  transform: translate(13cqw, 4cqw) rotate(26deg);
+}
+.projectCard:is(:hover, :focus) .files span {
+  animation: stamp 0.65s both;
+}
+@keyframes stamp {
+  0%,
+  45% {
+    opacity: 0;
+    scale: 2;
+  }
+  80% {
+    opacity: 1;
+    scale: 0.9;
+  }
+  100% {
+    scale: 1;
+  }
+}
+.browser {
+  background: #ffafbb;
+}
+.window {
+  width: 46%;
+  height: 55%;
+  border: 0.7cqw solid;
+  border-radius: 2cqw;
+  background: var(--lilac);
+  translate: -8cqw -6cqw;
+  rotate: -8deg;
+  box-shadow: 1cqw 1cqw;
+}
+.window small {
+  border-bottom: 0.5cqw solid;
+  padding: 0.8cqw 2cqw;
+  font-size: 2cqw;
+}
+.window strong {
+  display: block;
+  font: 14cqw var(--display);
+  letter-spacing: -0.08em;
+  text-align: center;
+}
+.window:nth-child(2) {
+  translate: 0 0;
+  rotate: 0deg;
+  background: var(--mint);
+}
+.window:nth-child(3) {
+  translate: 8cqw 6cqw;
+  rotate: 6deg;
+  background: #fff8e3;
+}
+.browser > svg {
+  width: 15%;
+  bottom: 8%;
+  right: 12%;
+  fill: var(--yellow);
+}
+.projectCard:is(:hover, :focus) .window:nth-child(1) {
+  transform: translateX(-11cqw);
+}
+.projectCard:is(:hover, :focus) .window:nth-child(3) {
+  transform: translateX(8cqw);
+}
+.projectCard:is(:hover, :focus) .browser > svg {
+  transform: translate(-10cqw, -8cqw);
+}
+.case h3 {
+  margin: 14px 0;
+}
+.case p,
+.case h4 {
+  margin: 14px 0;
+}
+.case h4 {
+  font-size: 22px;
+  letter-spacing: -0.04em;
+}
+.archive {
+  width: 100%;
+  border-radius: 10px;
+  margin: 22px 0;
+}
+.demo {
+  padding: 22px;
+  border-radius: 16px;
+  background: var(--soft);
+  margin: 24px 0;
+}
+.demo h4 {
+  margin-top: 0;
+}
+.digits {
+  font: clamp(40px, 6vw, 84px)/1 var(--display);
+  letter-spacing: -0.07em;
+}
+.compare {
+  position: relative;
+  height: 235px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.compare img,
+.compare div {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  position: absolute;
+  inset: 0;
+}
+.compare div {
+  background:
+    repeating-linear-gradient(transparent 0 5px, #4ceda744 6px 7px),
+    url(/profile/profile.jpeg) center 28% / cover;
+  filter: grayscale(0.9) contrast(1.5);
+}
+.compare i {
+  position: absolute;
+  height: 100%;
+  width: 3px;
+  background: var(--fire);
+}
+input[type="range"] {
+  width: 100%;
+  height: 32px;
+  accent-color: var(--fire);
+  cursor: ew-resize;
+  margin: 0;
+}
+.check {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid #8886;
+}
+.check input {
+  accent-color: var(--fire);
+  width: 23px;
+  height: 23px;
+}
+.runway {
+  position: relative;
+  height: 100px;
+  overflow: hidden;
+  background: #232433;
+  border-block: 6px double white;
+  margin-bottom: 15px;
+}
+.runway:before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  border-top: 3px dashed white;
+}
+.runway svg {
+  position: absolute;
+  top: 12%;
+  width: 64px;
+  height: 64px;
+  fill: white;
+  stroke: #191916;
+  rotate: 45deg;
+  left: 6%;
+  transition: left 1.6s ease-in;
+}
+.runway span {
+  position: absolute;
+  left: 70%;
+  top: 30%;
+  color: var(--yellow);
+  border: 2px solid;
+  padding: 4px;
+}
+.runway.takeoff svg {
+  left: 105%;
+}
+.oldGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+.arcade {
+  background: #191823;
+  color: #fff6df;
+  background-image: radial-gradient(#ffffff16 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.arcade h2 {
+  color: var(--yellow);
+  text-shadow: 4px 4px #a93f2b;
+}
+.cabinet {
+  display: grid;
+  grid-template-columns: 45% 47%;
+  justify-content: space-between;
+  align-items: center;
+}
+.cabinet > div:first-child > button {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #fff5;
+  padding: 17px 0;
+  font-size: clamp(20px, 2.1vw, 34px);
+  letter-spacing: -0.035em;
+  transition: 0.2s;
+}
+.cabinet > div > button[aria-pressed="true"],
+.cabinet > div > button:hover {
+  color: var(--yellow);
+  padding-left: 12px;
+}
+.cabinet .row {
+  margin-top: 28px;
+  gap: 20px;
+}
+.machine {
+  color: var(--black);
+  padding: 5% 5% 0;
+  background: var(--lilac);
+  box-shadow:
+    0 10px #7969be,
+    0 14px #111;
+  border: 3px solid;
+  border-radius: 30px;
+  rotate: 1deg;
+}
+.machine > .between {
+  font-size: 32px;
+  padding: 4px 8px;
+}
+.screen {
+  display: grid;
+  gap: 16px;
+  background: #20212a;
+  color: #fef9ec;
+  padding: 6%;
+  min-height: 300px;
+  align-content: center;
+  border: 5px solid #0c0a18;
+  border-radius: 18px;
+  animation: pop 0.3s;
+}
+.screen .chip {
+  color: #191916;
+  background: var(--yellow);
+}
+.memory,
+.pads {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+}
+.memory button,
+.pads button {
+  aspect-ratio: 0.84;
+  border-radius: 9px;
+  font-size: clamp(24px, 3vw, 42px);
+  color: #181818;
+  background: var(--yellow);
+  transition: 0.35s;
+}
+.memory .up {
+  transform: rotateY(180deg);
+  background: var(--mint);
+}
+.pads {
+  grid-template-columns: 1fr 1fr;
+}
+.pads button {
+  aspect-ratio: 2/1;
+  background: var(--fire);
+}
+.pads button:nth-child(2) {
+  background: var(--blue);
+}
+.pads button:nth-child(3) {
+  background: var(--mint);
+}
+.pads button:nth-child(4) {
+  background: var(--yellow);
+}
+.pads .lit,
+.pads button:active {
+  background: white;
+  box-shadow: 0 0 22px white;
+  scale: 0.9;
+}
+.forest {
+  height: 145px;
+  position: relative;
+  background: var(--blue);
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 14px auto;
+}
+.forest svg {
+  width: 34%;
+  height: auto;
+  fill: #48bc76;
+  stroke: #195038;
+}
+.forest svg:nth-child(3) {
+  position: absolute;
+  top: -10%;
+  right: 10%;
+  fill: white;
+  stroke: white;
+}
+.forest div {
+  position: absolute;
+  inset: 0;
+  background: #786f61;
+}
+.store svg {
+  width: clamp(45px, 6vw, 80px);
+  height: auto;
+}
+.store button svg {
+  fill: var(--fire);
+}
+.store div {
+  padding: 14px;
+  border: 2px dashed;
+  border-radius: 12px;
+}
+@media (max-width: 760px) {
+  .projectGrid,
+  .cabinet {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding-bottom: 0;
+  }
+  .projectCard:nth-child(even) {
+    translate: none;
+  }
+  .screen {
+    min-height: 235px;
+  }
+  .demo {
+    padding: 14px;
+  }
+  .screen .chip {
+    padding: 8px;
+  }
+  .screen .between {
+    font-size: 14px;
+  }
+}
+.arcade {
+  position: relative;
+  background: none;
+}
+.arcade:before {
+  content: "";
+  inset: 0;
+  position: absolute;
+  z-index: -2;
+  background: #191823 radial-gradient(#ffffff16 1px, transparent 1px) 0 0/16px
+    16px;
+}
+.projectCard .scene:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 0 var(--black);
+  border-radius: inherit;
+  transition: box-shadow 0.3s;
+  pointer-events: none;
+}
+.projectCard:hover .scene:after {
+  box-shadow: inset 0 0 0 3px var(--black);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .projectCard {
+      animation: enterProject linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 38%;
+    }
+    @keyframes enterProject {
+      from {
+        rotate: -3deg;
+        scale: 0.94;
+      }
+      to {
+        rotate: 0deg;
+        scale: 1;
+      }
+    }
+  }
+}
