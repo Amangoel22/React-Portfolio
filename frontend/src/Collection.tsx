@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { motion } from "motion/react";
 import { Braces, Database, Wrench, Users, Server, Layout } from "lucide-react";
 import {
@@ -15,12 +15,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { Modal } from "./UI";
-import {
-  certificates,
-  achievements,
-  projects,
-  minorProjects,
-} from "./data/portfolioData";
+import { certificates, achievements } from "./data/portfolioData";
 import "./collection.css";
 
 const drawers = {
@@ -60,24 +55,6 @@ const drawers = {
     "Time management",
   ],
 };
-const matches: Record<string, string[]> = {
-  React: ["Portfolio Website v2", "shop.com"],
-  Tailwind: ["Portfolio Website v2"],
-  JavaScript: ["Portfolio Website v2", "shop.com"],
-  CSS: ["Portfolio Website v2"],
-  HTML: ["Portfolio Website v2"],
-  "Node.js": ["Portfolio Website v2", "shop.com"],
-  Express: ["Portfolio Website v2", "shop.com"],
-  PostgreSQL: ["Portfolio Website v2", "shop.com"],
-  REST: ["Crypto Price Tracker", "Portfolio Website v2"],
-  Vercel: ["Simon Game", "Memory Card Game", "Crypto Price Tracker"],
-  Render: ["Portfolio Website v2", "Deadline Zero", "Convene", "shop.com"],
-  GitHub: ["Memory Card Game", "Crypto Price Tracker", "Simon Game"],
-  TypeScript: ["Aman in Motion"],
-  Leadership: ["CodeGeeks"],
-  Teamwork: ["CodeGeeks"],
-  Communication: ["Wordsmith"],
-};
 type Drawer = keyof typeof drawers;
 const symbols = {
   Frontend: Layout,
@@ -91,30 +68,6 @@ export function Toolbox() {
   const [drawer, open] = useState<Drawer>("Frontend");
   const [pinned, pin] = useState<string[]>([]);
   const [skill, select] = useState("HTML");
-  const related = matches[skill] ?? [];
-  function highlight(name: string) {
-    const project = [...projects, ...minorProjects].find(
-      (p) => p.title === name,
-    );
-    const target = project
-      ? "work-" + project.id
-      : name === "Aman in Motion"
-        ? "home"
-        : "leadership";
-    const el = document.getElementById(target)!;
-    if (target === "leadership" || project?.id.startsWith("mp-")) el.click();
-    el.scrollIntoView({ block: "center" });
-    el.focus({ preventScroll: true });
-  }
-  useEffect(() => {
-    const cards = Array.from(
-      document.querySelectorAll<HTMLElement>("[data-project]"),
-    );
-    cards.forEach((c) =>
-      c.classList.toggle("matched", related.includes(c.dataset.project!)),
-    );
-    return () => cards.forEach((c) => c.classList.remove("matched"));
-  }, [skill]);
   return (
     <section id="skills" className="chapter wrap">
       <h2>The toolbox.</h2>
@@ -174,15 +127,6 @@ export function Toolbox() {
                   : "Click the note to pin it"}
               </p>
             </div>
-            {related.length > 0 && (
-              <div className="pinboardLinks">
-                {related.map((name) => (
-                  <button key={name} onClick={() => highlight(name)}>
-                    {name} ↗
-                  </button>
-                ))}
-              </div>
-            )}
           </div>
         </div>
       </div>

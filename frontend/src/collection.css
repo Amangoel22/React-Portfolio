@@ -111,11 +111,7 @@
   box-shadow: 0 0 0 4px #fff8;
 }
 .pinboardDetails {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  min-height: 85px;
+  min-height: 70px;
   border-top: 2px dashed #19191666;
   padding: 14px 4px 0;
 }
@@ -125,16 +121,6 @@
 .pinboardDetails p {
   margin: 3px 0 0;
   font-size: 14px;
-}
-.pinboardLinks {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
-.pinboardLinks button {
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 .shelf {
   display: grid;
@@ -383,13 +369,6 @@
   .skillNote {
     min-height: 90px;
     padding: 23px 12px 12px;
-  }
-  .pinboardDetails {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  .pinboardLinks {
-    justify-content: flex-start;
   }
   .deck {
     gap: 42px;
