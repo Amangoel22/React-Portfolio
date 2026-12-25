@@ -317,8 +317,8 @@ export const certificates = [
 ];
 
 export const achievements = [
-  "Top 16% at Leetcode Contests (As of June 2026)",
-  "Solved 250+ problems on Leetcode and other platforms (As of June 2026)",
+  "Top 6% (Knight) at LeetCode.",
+  "Solved 350+ problems on Leetcode and other platforms.",
   "Smart India Hackathon - Internal Hackathon Winner|Helped lead three national hackathons with CodeGeeks.",
   "House Prefect - Captain",
   "7 Days DSA Challenge - CodeGeeks",
